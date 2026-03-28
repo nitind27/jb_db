@@ -1,36 +1,58 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# LuxeJewels — Premium Jewellery E-Commerce
 
-## Getting Started
+## Quick Start
 
-First, run the development server:
-
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+### 1. Setup MySQL Database
+```sql
+-- Run the schema file
+mysql -u root -p < lib/db/schema.sql
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### 2. Configure Environment
+Edit `.env.local` with your database credentials and secrets.
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+### 3. Install & Run
+```bash
+npm install
+npm run dev
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Open [http://localhost:3000](http://localhost:3000)
 
-## Learn More
+---
 
-To learn more about Next.js, take a look at the following resources:
+## Default Admin Login
+- Email: `admin@luxejewels.com`
+- Password: `Admin@123`
+- Admin Panel: `/admin/dashboard`
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+---
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Project Structure
+```
+app/
+  page.js                  # Homepage
+  (auth)/login|register    # Auth pages
+  (user)/cart|checkout...  # User pages
+  products/                # Shop + product detail
+  admin/                   # Full admin panel
+  api/                     # All API routes
+components/
+  layout/Navbar, Footer
+  home/HeroBanner, CategorySection, FeaturedProducts...
+  ui/ProductCard, LoadingSpinner
+lib/
+  db/connection.js + schema.sql
+  auth.js, utils.js, middleware.js
+  context/AuthContext, CartContext
+```
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Features
+- JWT auth with httpOnly cookies
+- Role-based access (Admin / User)
+- Product CRUD with categories, images, stock
+- Cart & Wishlist (per user)
+- Checkout with order placement
+- Admin dashboard with analytics
+- Banner/slider management
+- Responsive luxury UI with Framer Motion animations
